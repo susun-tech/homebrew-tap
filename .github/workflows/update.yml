@@ -1,4 +1,4 @@
-# Moves the cask to Susun's latest published release. Once a day, or at once by hand after
+# Moves each cask to its app's latest published release. Once a day, or at once by hand after
 # publishing one: gh workflow run update.yml --repo susun-tech/homebrew-tap
 name: Update
 
@@ -20,15 +20,21 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - run: scripts/update.sh
+      # Each app by itself: one whose release is broken is reported, and doesn't hold up the other.
+      - name: Update the casks and commit what changed
         env:
           GH_TOKEN: ${{ github.token }}
-
-      - name: Commit the change, if there is one
         run: |
-          git diff --quiet && exit 0
-          version=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/susun.rb)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -am "Susun $version"
+          failed=
+          for app in susun untai; do
+            cask=Casks/$app.rb
+            scripts/update.sh "$app" || { failed="$failed $app"; continue; }
+            git diff --quiet -- "$cask" && continue
+            name=$(sed -n 's/^  name "\(.*\)"/\1/p' "$cask")
+            version=$(sed -n 's/^  version "\(.*\)"/\1/p' "$cask")
+            git commit -qm "$name $version" -- "$cask"
+          done
           git push
+          [ -z "$failed" ] || { echo "::error::Not updated:$failed"; exit 1; }
