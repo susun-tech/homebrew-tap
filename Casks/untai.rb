@@ -1,6 +1,6 @@
 cask "untai" do
-  version "0.1.0"
-  sha256 "7f8aef60f251795cba31951968ab6a8ae8fc03f4d90a860e314e232d7dc2c219"
+  version "0.2.0"
+  sha256 "a2e215732e4215941d8d36eaa9a42395337ffe4e4c3005bc21ced357eeb8615c"
 
   url "https://github.com/susun-tech/untai/releases/download/v#{version}/untai-#{version}-arm64.dmg"
   name "Untai"
@@ -12,6 +12,7 @@ cask "untai" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :ventura
 
@@ -22,6 +23,8 @@ cask "untai" do
   zap trash: [
     "~/Library/Application Support/Untai",
     "~/Library/Caches/tech.susun.untai",
+    "~/Library/Caches/tech.susun.untai.ShipIt",
+    "~/Library/Caches/untai-updater",
     "~/Library/HTTPStorages/tech.susun.untai",
     "~/Library/Preferences/tech.susun.untai.plist",
     "~/Library/Saved Application State/tech.susun.untai.savedState",

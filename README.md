@@ -14,7 +14,7 @@ brew install --cask susun-tech/tap/susun
 brew install --cask susun-tech/tap/untai
 ```
 
-`brew upgrade` updates them. Susun can also update itself; Untai can't. To remove one:
+`brew upgrade` updates them, and both can update themselves too. To remove one:
 
 ```bash
 brew uninstall --cask susun
