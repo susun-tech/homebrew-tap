@@ -1,6 +1,6 @@
 cask "untai" do
-  version "0.3.0"
-  sha256 "165c40d241dae94661177817b3d43132624f46c441ffbe4828e457eff500bbb2"
+  version "0.4.0"
+  sha256 "29cc1a4c115b4879cecab82251b28d80e484012b110b8060d9b24a7e51f28d2b"
 
   url "https://github.com/susun-tech/untai/releases/download/v#{version}/untai-#{version}-arm64.dmg"
   name "Untai"
