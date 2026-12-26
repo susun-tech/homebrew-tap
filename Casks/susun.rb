@@ -1,9 +1,9 @@
 cask "susun" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.9.0"
-  sha256 arm:   "66564e39c1f5a27c8609a1e8e1c4122e344af47efc1c4525d60e8cdb71398232",
-         intel: "4c1196f28c18a72dc50557daa58d9b431242961aa1b7da03d98c369475fde526"
+  version "0.9.1"
+  sha256 arm:   "0c69bbe0619eb34ac8b433b8dd454c5c868060456b7b5c5359e9e6e8233e05aa",
+         intel: "93213cb9b9fd591841ccb2e84a93c5a02cf830ff73413d022c2c7b64bad0d0b9"
 
   url "https://github.com/susun-tech/susun/releases/download/v#{version}/susun-#{version}-#{arch}.dmg"
   name "Susun"
